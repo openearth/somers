@@ -38,8 +38,11 @@ from ts_helpers.ts_helpers import establishconnection, testconnection
 from db_helpers import preptable, tablesetup, create_location_metadatatable
 
 # globals
-cf = r"C:\develop\extensometer\connection_online.txt"
-# cf = r"C:\projecten\grondwater_monitoring\nobv\2023\connection_online_qsomers.txt"
+local = True
+if local:
+    cf = r"C:\projecten\groundwater\config_local_qsomers.txt"
+else:
+    cf = r"C:\projecten\groundwater\config_online_qsomers.txt"
 session, engine = establishconnection(cf)
 
 if not testconnection(engine):
