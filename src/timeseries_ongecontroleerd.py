@@ -127,8 +127,8 @@ ditch_ids = df["ditch_id"]
 ditch_names = df["ditch_name"]
 surface_levels = df["altitude_m_nap"]
 
-source = "waterschappen"
-number = 1202
+source = "bro"
+number = 667
 
 timeseries = find_timeseries_data(source, number)
 
@@ -276,6 +276,28 @@ timeseries = timeseries.set_index("datetime")
 # timeseries.loc["2024-06-26"] = np.nan
 # timeseries.loc["2024-07-30"] = np.nan
 # timeseries.loc["2025-06-17"] = np.nan
+
+# waterschappen 290
+# timeseries.loc["2024-01-01":"2024-01-08"] = np.nan
+# timeseries.loc["2024-11-28":"2024-11-29"] = np.nan
+
+# waterschappen 1174
+# timeseries.loc["2018-06-12 04:00":"2018-06-12 06:00"] = np.nan
+
+# bro 2023
+# timeseries.loc["2024-11-18 09:00":"2025-04-17 13:00"] = np.nan
+
+# verwijder meetpunten tijdens droogvallen
+# nobv 14
+# timeseries.loc["2025-08-10":"2025-09-18"] = np.nan
+
+# verwijder meetpunten tijdens droogvallen
+# nobv_15
+# timeseries.loc["2025-08-09":"2025-09-16"] = np.nan
+
+# verwijder meetpunten tijdens droogvallen
+# nobv_16
+# timeseries.loc["2025-07-13":"2025-10-04"] = np.nan
 
 fig, ax = plt.subplots()
 
