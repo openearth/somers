@@ -127,6 +127,199 @@ ditch_ids = df["ditch_id"]
 ditch_names = df["ditch_name"]
 surface_levels = df["altitude_m_nap"]
 
+source = "bro"
+number = 667
+
+timeseries = find_timeseries_data(source, number)
+
+timeseries = timeseries.set_index("datetime")
+
+# bro_1392
+# timeseries.loc["2019-02-21 12:00"] = np.nan
+
+# bro_1393
+# timeseries.loc["2019-02-21 12:00"] = np.nan
+
+# waterschappen_114
+# timeseries.loc["2022-02-21"] = np.nan
+
+# bro_2007
+# timeseries.loc["2024-07-11":"2024-07-24"] = np.nan
+# timeseries.loc["2025-06-11 11:00":"2025-06-12 07:00"] = np.nan
+
+# bro_2012
+
+# bro_2013
+# timeseries.loc["2025-06-16 13:00":"2025-06-16 22:00"] = np.nan
+
+# bro_2014
+# timeseries.loc["2025-06-11 13:00":"2025-06-12 07:00"] = np.nan
+
+# bro_2015
+# timeseries.loc["2025-06-17 06:00":"2025-06-17 22:00"] = np.nan
+
+# bro_2016
+# timeseries.loc["2025-06-11 13:00":"2025-06-12 07:00"] = np.nan
+# timeseries.loc["2024-09-03 09:00"] = np.nan
+
+# bro_2022
+# timeseries.loc["2025-06-17 07:00":"2025-06-17 22:00"] = np.nan
+
+# bro_2023
+# timeseries.loc["2025-06-17 08:00":"2025-06-17 22:00"] = np.nan
+
+# bro_2024
+# timeseries.loc["2025-06-16 14:00":"2025-06-16 22:00"] = np.nan
+
+# bro_2025
+# timeseries.loc["2022-06-27 09:00":"2022-06-27 16:00"] = np.nan
+# timeseries.loc["2022-09-08 10:00":"2022-09-08 17:00"] = np.nan
+# timeseries.loc["2023-09-19 21:00": "2024-04-18 22:00"] = np.nan
+
+# bro_2029
+# timeseries.loc["2025-06-11 12:00":"2025-06-12 07:00"] = np.nan
+
+# bro_2030
+# timeseries.loc["2025-06-11 10:00":"2025-06-12 07:00"] = np.nan
+
+# bro_2031
+# timeseries.loc["2025-06-11 12:00":"2025-06-12 07:00"] = np.nan
+
+# bro_2032
+# timeseries.loc["2025-06-11 09:00":"2025-06-12 07:00"] = np.nan
+
+# bro_2033
+# timeseries.loc["2025-06-17 10:00":"2025-06-17 22:00"] = np.nan
+# timeseries.loc["2023-07-10 11:00":"2023-07-10 20:00"] = np.nan
+
+# waterschappen_106
+# timeseries.loc["2020-02-23":"2020-02-26"] = np.nan
+# timeseries.loc["2020-12-24":"2020-12-25"] = np.nan
+# timeseries.loc["2021-10-31":"2021-11-01"] = np.nan
+# timeseries.loc["2022-02-20":"2022-02-22"] = np.nan
+# timeseries.loc["2023-08-10":"2023-08-15"] = np.nan
+# timeseries.loc["2023-11-11":"2023-11-12"] = np.nan
+# timeseries.loc["2024-03-01":"2024-03-04"] = np.nan
+
+# waterschappen_105
+# timeseries.loc["2024-02-08":"2024-02-09"] = np.nan
+
+# bro 2046
+# timeseries.loc["2024-02-07 10:00":"2024-02-07 11:00"] = np.nan
+
+# bro 586
+# timeseries.loc["2022-10-12 23:00":"2022-10-19"] = np.nan
+# timeseries.loc["2023-09-12 17:00":"2023-10-13"] = np.nan
+# timeseries.loc["2024-10-08 5:00":"2024-10-28 18:00"] = np.nan
+
+# waterschappen 114
+# timeseries.loc["2022-02-20":"2022-02-22"] = np.nan
+
+# bro_651
+# timeseries.loc["2025-06-11 09:00":"2025-06-12 07:00"] = np.nan
+
+# bro_653
+# timeseries.loc["2025-06-17 12:00":"2025-06-17 22:00"] = np.nan
+
+# bro_655
+# timeseries.loc["2025-06-17 10:00":"2025-06-17 22:00"] = np.nan
+
+# bro_658
+# timeseries.loc["2025-06-17 12:00":"2025-06-17 22:00"] = np.nan
+
+# bro_660
+# timeseries.loc["2025-06-17 11:00":"2025-06-17 22:00"] = np.nan
+
+# bro_662
+# timeseries.loc["2024-09-03 14:00":"2025-09-04"] = np.nan
+
+# bro_663
+# timeseries.loc["2025-06-25 13:00"] = np.nan
+
+# bro_664
+# timeseries.loc["2025-06-25 13:00"] = np.nan
+
+# bro_665
+# timeseries.loc["2024-10-29 08:00"] = np.nan
+
+# bro_667
+# timeseries.loc["2025-06-25 13:00"] = np.nan
+
+# bro_682
+# timeseries.loc["2023-07-12 00:00":"2023-07-13 10:00"] = np.nan
+
+# bro_783
+# timeseries.loc["2018-10-01 13:36:26"] = np.nan
+# timeseries.loc["2018-12-11":"2018-12-18"] = np.nan
+
+# waterschappen_1154
+# timeseries.loc["2024-07-24 10:00":"2024-07-25"] = np.nan
+# timeseries.loc["2023-05-30 17:00":"2023-06-01"] = np.nan
+
+# waterschappen_1155
+# timeseries.loc["2024-07-24 11:00"] = np.nan
+# timeseries.loc["2023-05-30 14:00"] = np.nan
+
+# waterschappen_1158
+# timeseries.loc["2023-03-05 15:00":"2024-07-24 10:00"] = np.nan
+
+# waterschappen_1159
+# timeseries.loc["2024-07-24 11:00"] = np.nan
+# timeseries.loc["2023-05-30 14:00":"2023-05-31"] = np.nan
+
+# waterschappen_1160
+# timeseries.loc["2024-07-24 11:00": "2024-07-24 13:00"] = np.nan
+# timeseries.loc["2023-05-30 14:00":"2023-05-31"] = np.nan
+
+# waterschappen_1202
+# timeseries.loc["2024-09-06"] = np.nan
+# timeseries.loc["2024-06-26"] = np.nan
+# timeseries.loc["2024-07-30"] = np.nan
+# timeseries.loc["2025-06-17"] = np.nan
+
+# waterschappen 290
+# timeseries.loc["2024-01-01":"2024-01-08"] = np.nan
+# timeseries.loc["2024-11-28":"2024-11-29"] = np.nan
+
+# waterschappen 1174
+# timeseries.loc["2018-06-12 04:00":"2018-06-12 06:00"] = np.nan
+
+# bro 2023
+# timeseries.loc["2024-11-18 09:00":"2025-04-17 13:00"] = np.nan
+
+# verwijder meetpunten tijdens droogvallen
+# nobv 14
+# timeseries.loc["2025-08-10":"2025-09-18"] = np.nan
+
+# verwijder meetpunten tijdens droogvallen
+# nobv_15
+# timeseries.loc["2025-08-09":"2025-09-16"] = np.nan
+
+# verwijder meetpunten tijdens droogvallen
+# nobv_16
+# timeseries.loc["2025-07-13":"2025-10-04"] = np.nan
+
+fig, ax = plt.subplots()
+
+ax.plot(
+    timeseries.index,
+    timeseries["scalarvalue"],
+    label=f"{source}_{number}",
+    color="deepskyblue",
+)
+
+# ax.set_xlim(timeseries.first_valid_index(), timeseries.last_valid_index())
+ax.set_xlim(pd.Timestamp("2022-01-01 00:00"), pd.Timestamp("2023-01-01 00:00"))
+ax.grid()
+ax.set_ylabel("Waterstand (cm t.o.v. NAP)")
+ax.set_xlabel("Datum")
+
+# set_xaxis_datelabels(ax)
+
+ax.legend(loc="lower center", bbox_to_anchor=(0.25, -0.40))
+
+plt.show()
+
 # # # testje voor slootpeil Berkenwoude
 # timeseries = find_timeseries_data("regiodeal", 4)  # Berkenwoude_sloot
 # # timeseries = find_timeseries_data("nobv", 47) #LYD_OP_12
@@ -141,48 +334,48 @@ surface_levels = df["altitude_m_nap"]
 
 # regiodeal_wells = [well for well in wells_ids if "regiodeal" in well]
 
-for i, well_id in enumerate(wells_ids):
-    # for i, well_id in enumerate(regiodeal_wells):
-    print(f"Working on {well_id}")
+# for i, well_id in enumerate(wells_ids):
+#     # for i, well_id in enumerate(regiodeal_wells):
+#     print(f"Working on {well_id}")
 
-    well_origin = well_id.split("_")[0]
-    well_nr = int(well_id.split("_")[1])
-    well_name = names[i]
-    ditch_id = ditch_ids[i]
-    ditch_name = ditch_names[i]
-    ditch_origin = ditch_id.split("_")[0]
-    ditch_nr = int(ditch_id.split("_")[1])
-    surface_level = surface_levels[i]
+#     well_origin = well_id.split("_")[0]
+#     well_nr = int(well_id.split("_")[1])
+#     well_name = names[i]
+#     ditch_id = ditch_ids[i]
+#     ditch_name = ditch_names[i]
+#     ditch_origin = ditch_id.split("_")[0]
+#     ditch_nr = int(ditch_id.split("_")[1])
+#     surface_level = surface_levels[i]
 
-    timeseries = find_timeseries_data(well_origin, well_nr)
-    timeseries_ditch = find_timeseries_data(ditch_origin, ditch_nr)
+#     timeseries = find_timeseries_data(well_origin, well_nr)
+#     timeseries_ditch = find_timeseries_data(ditch_origin, ditch_nr)
 
-    timeseries = timeseries.set_index("datetime")
-    timeseries_ditch = timeseries_ditch.set_index("datetime")
+#     timeseries = timeseries.set_index("datetime")
+#     timeseries_ditch = timeseries_ditch.set_index("datetime")
 
-    timeseries = timeseries["scalarvalue"]
-    timeseries_ditch = timeseries_ditch["scalarvalue"]
+#     timeseries = timeseries["scalarvalue"]
+#     timeseries_ditch = timeseries_ditch["scalarvalue"]
 
-    timeseries_ditch = timeseries_ditch.sort_index()
-    timeseries = timeseries.sort_index()
+#     timeseries_ditch = timeseries_ditch.sort_index()
+#     timeseries = timeseries.sort_index()
 
-    # make a simple figure #
-    plot_gwlevel_timeseries(
-        timeseries,
-        title=f"Grondwaterstand - {well_name}",
-        ditch_data=timeseries_ditch,
-        ditch_title=f"Slootpeil - {ditch_name}",
-        surface_level=surface_level,
-    )
+#     # make a simple figure #
+#     plot_gwlevel_timeseries(
+#         timeseries,
+#         title=f"Grondwaterstand - {well_name}",
+#         ditch_data=timeseries_ditch,
+#         ditch_title=f"Slootpeil - {ditch_name}",
+#         surface_level=surface_level,
+#     )
 
-    # plt.show()
-    plt.savefig(
-        figdir.joinpath(f"{well_id}.png"),
-        bbox_inches="tight",
-        dpi=300,
-    )
+#     # plt.show()
+#     plt.savefig(
+#         figdir.joinpath(f"{well_id}.png"),
+#         bbox_inches="tight",
+#         dpi=300,
+#     )
 
-    plt.close()
+#     plt.close()
 
 print("Done")
 
