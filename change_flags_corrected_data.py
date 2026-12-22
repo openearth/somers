@@ -121,6 +121,28 @@ def update_metadata_gecontroleerd(file_path, tablename, sheetname=None):
 if update_metadata == 'yes':
     update_metadata_gecontroleerd(final_gwm, 'kalibratie_gwm', 'handmatige_aanpassingen') 
     update_metadata_gecontroleerd(sloot_path, 'kalibratie_swm', 'Sheet1') 
+
+def add_incorrect_measurement_flag(gwm):
+    """Add flag 999 to each GWM timeseries schema when explicitly activated."""
+    for schema in gwm['schema'].unique():
+        print(schema)
+        # Schema names are database identifiers, so quote them and use bound values.
+        schema_name = f'{schema}_timeseries'.replace('"', '""')
+        session.execute(text(
+            f'''INSERT INTO "{schema_name}".flags (flagkey, id, name)
+            VALUES (:flagkey, :id, :name)
+            ON CONFLICT (flagkey) DO NOTHING'''
+        ), {
+            'flagkey': 999,
+            'id': 'Foute meting',
+            'name': 'Fout meting verwijder uit analyse'
+        })
+
+    session.commit()
+
+
+# Activate only when the flag entry needs to be added to the flag tables:
+# add_incorrect_measurement_flag(gwm)
 #%% only update if something has been changed -> move the old one to handmatige aanpassingen 
 #write if statement to archive older version of kalibratiedataset 
 #kalibratieset uit db ophalen en die gebruiken om de flags aan te passen
@@ -167,22 +189,8 @@ if swm['skip_dates'].str.contains(',').any():
 gwm['schema'] = gwm['well_id'].str.split('_').str[0]
 gwm['id'] = gwm['well_id'].str.split('_').str[1]
 
-#this was to add this flag entry to the flag table, if there are new sources, this needs to be added 
-# for schema in gwm['schema'].unique():
-#     print(schema)
-#     # Schema names are database identifiers, so quote them and use bound values.
-#     schema_name = f'{schema}_timeseries'.replace('"', '""')
-#     session.execute(text(
-#         f'''INSERT INTO "{schema_name}".flags (flagkey, id, name)
-#         VALUES (:flagkey, :id, :name)
-#         ON CONFLICT (flagkey) DO NOTHING'''
-#     ), {
-#         'flagkey': 999,
-#         'id': 'Foute meting',
-#         'name': 'Fout meting verwijder uit analyse'
-#     })
-
-# session.commit()
+swm['schema'] = swm['ditch_id'].str.split('_').str[0]
+swm['id'] = swm['ditch_id'].str.split('_').str[1]
 
 #update the tflags in the timeseries based on kalibratie tabel
 
@@ -238,6 +246,120 @@ for schema in gwm['schema'].unique():
             })
 
 session.commit()
+# %% start at the adjusted start date, meaning that the period of start_date and adjusted_start_date needs to be set to  999
+for schema in gwm['schema'].unique():
+    schema_gwm = gwm[gwm['schema'] == schema]
+    schema_gwm = schema_gwm.dropna(subset=['adjusted_start_date'])
+    schema_gwm['start_date'] = pd.to_datetime(schema_gwm['start_date'])
+    schema_gwm['adjusted_start_date'] = pd.to_datetime(schema_gwm['adjusted_start_date'].str.strip() + ' 00:00', format='%Y-%m-%d %H:%M', errors='coerce')
+    for _, row in schema_gwm.iterrows():
+        well_id = row['id']
+        start_datetime = row['start_date']
+        end_datetime = row['adjusted_start_date']
+        schema_name = f'{schema}_timeseries'.replace('"', '""')
 
+        if pd.notna(start_datetime) and pd.notna(end_datetime):
+            session.execute(text(
+                f'''UPDATE "{schema_name}".timeseriesvaluesandflags AS tsv
+                SET flags = :flags
+                FROM "{schema_name}".timeseries AS t
+                JOIN "{schema_name}".location AS l
+                  ON l.locationkey = t.locationkey
+                WHERE tsv.timeserieskey = t.timeserieskey
+                  AND l.locationkey = :id
+                  AND tsv.datetime >= :start_datetime
+                  AND tsv.datetime <= :end_datetime'''
+            ), {
+                'flags': 999,
+                'id': int(well_id),
+                'start_datetime': start_datetime,
+                'end_datetime': end_datetime
+            })
+    session.commit()
 
 # %%
+# %% for the adjusted end date, meaning that the period of adjusted_end_date and end_date needs to be set to  999
+for schema in gwm['schema'].unique():
+    schema_gwm = gwm[gwm['schema'] == schema]
+    schema_gwm = schema_gwm.dropna(subset=['adjusted_end_date'])
+    schema_gwm['adjusted_end_date'] = pd.to_datetime(schema_gwm['adjusted_end_date'].str.strip() + ' 00:00', format='%Y-%m-%d %H:%M', errors='coerce')
+    schema_gwm['end_date'] = pd.to_datetime(schema_gwm['adjusted_end_date'])
+    for _, row in schema_gwm.iterrows():
+        well_id = row['id']
+        start_datetime = row['adjusted_end_date']
+        print(start_datetime)
+        end_datetime = row['end_date']
+        print(end_datetime)
+        schema_name = f'{schema}_timeseries'.replace('"', '""')
+
+        if pd.notna(start_datetime) and pd.notna(end_datetime):
+            session.execute(text(
+                f'''UPDATE "{schema_name}".timeseriesvaluesandflags AS tsv
+                SET flags = :flags
+                FROM "{schema_name}".timeseries AS t
+                JOIN "{schema_name}".location AS l
+                  ON l.locationkey = t.locationkey
+                WHERE tsv.timeserieskey = t.timeserieskey
+                  AND l.locationkey = :id
+                  AND tsv.datetime >= :start_datetime
+                  AND tsv.datetime <= :end_datetime'''
+            ), {
+                'flags': 999,
+                'id': int(well_id),
+                'start_datetime': start_datetime,
+                'end_datetime': end_datetime
+            })
+    session.commit()
+# %%
+#change skip_dates column in the swm set 
+for schema in swm['schema'].unique():
+    schema_swm = swm[swm['schema'] == schema]
+    schema_swm = schema_swm.dropna(subset=['skip_dates'])
+    too_many_parts = schema_swm['skip_dates'].str.split(':').str.len() > 2
+    if too_many_parts.any():
+        print(
+            f"Skipping SWM rows with more than two skip-date parts in {schema}:\n"
+            f"{schema_swm.loc[too_many_parts, ['id', 'skip_dates']].to_string(index=False)}"
+        )
+        schema_other = schema_swm.loc[~too_many_parts].copy()
+    schema_swm['skip_dates_start'] = schema_swm['skip_dates'].str.split(':').str[0]
+    schema_swm['skip_dates_end'] = schema_swm['skip_dates'].str.split(':').str[1]
+    if schema_swm['skip_dates_end'].isna().any():
+        schema_swm['skip_dates_end'] = schema_swm['skip_dates_start']
+    
+        schema_swm['skip_dates_start'] = pd.to_datetime(
+            schema_swm['skip_dates_start'].str.strip() + ' 00:00',
+            format='%Y-%m-%d %H:%M',
+            errors='coerce'
+        )
+    
+        schema_swm['skip_dates_end'] = pd.to_datetime(
+            schema_swm['skip_dates_end'].str.strip() + ' 23:00',
+            format='%Y-%m-%d %H:%M',
+            errors='coerce'
+        )
+
+    for _, row in schema_swm.iterrows():
+        ditch_id = row['id']
+        skip_dates_start = row['skip_dates_start']
+        skip_dates_end = row['skip_dates_end']
+        schema_name = f'{schema}_timeseries'.replace('"', '""')
+
+        if pd.notna(skip_dates_start) and pd.notna(skip_dates_end):
+            session.execute(text(
+                f'''UPDATE "{schema_name}".timeseriesvaluesandflags AS tsv
+                SET flags = :flags
+                FROM "{schema_name}".timeseries AS t
+                JOIN "{schema_name}".location AS l
+                  ON l.locationkey = t.locationkey
+                WHERE tsv.timeserieskey = t.timeserieskey
+                  AND l.locationkey = :id
+                  AND tsv.datetime >= :start_datetime
+                  AND tsv.datetime <= :end_datetime'''
+            ), {
+                'flags': 999,
+                'id': int(ditch_id),
+                'start_datetime': row['skip_dates_start'],
+                'end_datetime': row['skip_dates_end']
+            })
+    session.commit()
